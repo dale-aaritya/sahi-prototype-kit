@@ -1,0 +1,98 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Page ── */
+html {
+  background: #0d0d10;
+}
+
+body {
+  font-family: var(--family-body);
+  color: var(--text-neutral-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Device Frame ── */
+.device-frame {
+  width: 360px;
+  min-height: 780px;
+  margin: 0 auto;
+  background: var(--surface-solid-neutral-L1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Screen System ── */
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--surface-solid-neutral-L1);
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ── Slide Transitions ── */
+.screen.slide-in-right {
+  animation: slideInRight 300ms ease-out forwards;
+  display: flex;
+}
+
+.screen.slide-out-left {
+  animation: slideOutLeft 300ms ease-out forwards;
+  display: flex;
+}
+
+.screen.slide-in-left {
+  animation: slideInLeft 300ms ease-out forwards;
+  display: flex;
+}
+
+.screen.slide-out-right {
+  animation: slideOutRight 300ms ease-out forwards;
+  display: flex;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* ── Spacers ── */
+.content-spacer {
+  flex: 1;
+}
+
+.footer-spacer {
+  height: 88px;
+}
+
+.tab-bar-spacer {
+  height: 72px;
+}

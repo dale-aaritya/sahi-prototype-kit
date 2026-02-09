@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pledge - Trading App</title>
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/shell.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+
+  <style>
+    /* ── Pledge-Specific Styles ── */
+
+    /* Funds icon button (home header) */
+    .funds-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-transparent-neutral-L8);
+      border: 1px solid var(--border-default-L5);
+      color: var(--text-neutral-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .funds-icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Pledge Promo Banner (Home) */
+    .pledge-promo {
+      display: flex;
+      margin: 0 16px 12px;
+      padding: 14px 16px;
+      align-items: center;
+      gap: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--button-secondary-stroke);
+      background: var(--surface-transparent-inverse-L1);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s ease;
+    }
+
+    .pledge-promo:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .pledge-promo__text {
+      flex: 1;
+      font-size: var(--size-S);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-neutral-primary);
+    }
+
+    .pledge-promo__dismiss {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-neutral-tertiary);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .pledge-promo__dismiss svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Pledge Screen Styles */
+    .pledge-section {
+      padding: 20px 16px;
+    }
+
+    .pledge-section--row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pledge-section__label {
+      font-size: var(--size-S);
+      color: var(--text-neutral-secondary);
+    }
+
+    .pledge-section__value {
+      font-size: var(--size-S);
+      font-weight: 600;
+      color: var(--text-neutral-primary);
+    }
+
+    .pledge-badge-green {
+      background: rgba(34, 197, 94, 0.12);
+      color: #22C55E;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .pledge-holdings-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px 0;
+      font-size: var(--size-S);
+      color: var(--text-neutral-secondary);
+    }
+
+    .pledge-cta-area {
+      margin: 20px 16px;
+    }
+
+    .pledge-divider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-top: 1px solid var(--border-default-L5);
+      cursor: pointer;
+    }
+
+    .pledge-divider-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .pledge-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C27A4A;
+      margin-right: 8px;
+    }
+
+    .pledge-footer-link {
+      padding: 20px;
+      text-align: center;
+      color: var(--button-primary-surface);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Pledge Select Styles */
+    .pledge-estimate-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--surface-transparent-neutral-L8);
+      border-bottom: 1px solid var(--border-default-L5);
+    }
+
+    .pledge-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+    }
+
+    .pledge-controls-row__left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pledge-controls-row__right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--size-XS);
+      color: var(--text-neutral-tertiary);
+    }
+
+    .stock-item {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-default-L5);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .stock-item__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stock-item__name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-neutral-primary);
+    }
+
+    .stock-item__haircut {
+      font-size: 12px;
+      color: var(--text-neutral-tertiary);
+    }
+
+    .stock-item__margin {
+      font-size: 12px;
+      color: var(--text-neutral-secondary);
+    }
+
+    .stock-item__qty {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .stock-list-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 100px;
+    }
+
+    .qty-avl {
+      font-size: 11px;
+      color: var(--text-neutral-tertiary);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="device-frame">
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: HOME                                                  -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-home">
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/>
+          <path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/>
+          <path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/>
+          <path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/>
+        </svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+          <rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/>
+          <rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/>
+          <rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/>
+        </svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/>
+          <rect x="2" y="2" width="18" height="8" rx="1" fill="white"/>
+          <path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Home Header with Search + Funds -->
+    <div class="home-header">
+      <div class="search-bar">
+        <span class="search-bar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </span>
+        <span class="search-bar__text">Search stocks</span>
+      </div>
+      <button class="icon-btn funds-icon-btn" data-navigate="funds" aria-label="Funds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M2 10h20"/>
+          <path d="M6 16h4"/>
+          <path d="M14 16h4"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tab Pills -->
+    <div class="tab-pills">
+      <button class="tab-pill active">F&O</button>
+      <button class="tab-pill">Stocks</button>
+      <button class="tab-pill">IPO</button>
+    </div>
+
+    <!-- Pledge Promo Banner -->
+    <div class="pledge-promo" id="pledge-promo" data-navigate="pledge-main">
+      <div class="pledge-promo__text">Pledge your holdings and get extra &#x20B9;50,00,000 as margin</div>
+      <button class="pledge-promo__dismiss" data-dismiss="pledge-promo" aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18"/>
+          <path d="M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Holding Summary -->
+    <div class="holding-summary">
+      <div class="holding-summary__label">Total Portfolio</div>
+      <div class="holding-summary__value">&#x20B9;12,34,424</div>
+      <div class="holding-summary__pnl-row">
+        <div class="holding-summary__pnl-item">
+          <span class="holding-summary__pnl-label">Total P&L</span>
+          <span class="holding-summary__pnl-value profit">+&#x20B9;1,000 (30.26%)</span>
+        </div>
+        <div class="holding-summary__pnl-item" style="align-items: flex-end;">
+          <span class="holding-summary__pnl-label">Today's P&L</span>
+          <span class="holding-summary__pnl-value profit">+&#x20B9;4,365</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indices Row -->
+    <div class="indices-row">
+      <div class="index-chip">
+        <span class="index-chip__name">NIFTY 50</span>
+        <span class="index-chip__value">21,690.20</span>
+        <span class="index-chip__change loss">-180.25 (1.25%)</span>
+      </div>
+      <div class="index-chip">
+        <span class="index-chip__name">BANKNIFTY</span>
+        <span class="index-chip__value">21,690.20</span>
+        <span class="index-chip__change profit">+180.25 (1.25%)</span>
+      </div>
+      <div class="index-chip">
+        <span class="index-chip__name">FINNIFTY</span>
+        <span class="index-chip__value">21,690.20</span>
+        <span class="index-chip__change profit">+120.50 (0.85%)</span>
+      </div>
+    </div>
+
+    <!-- Buzzing Stocks -->
+    <div class="section-title">Buzzing Stocks</div>
+    <div class="buzzing-stocks">
+      <div class="buzzing-card">
+        <span class="buzzing-card__name">RELIANCE</span>
+        <span class="buzzing-card__price">&#x20B9;2,456.30</span>
+        <span class="buzzing-card__change profit">+1.24%</span>
+      </div>
+      <div class="buzzing-card">
+        <span class="buzzing-card__name">TCS</span>
+        <span class="buzzing-card__price">&#x20B9;3,890.15</span>
+        <span class="buzzing-card__change loss">-0.85%</span>
+      </div>
+      <div class="buzzing-card">
+        <span class="buzzing-card__name">HDFC BANK</span>
+        <span class="buzzing-card__price">&#x20B9;1,654.80</span>
+        <span class="buzzing-card__change profit">+2.10%</span>
+      </div>
+      <div class="buzzing-card">
+        <span class="buzzing-card__name">INFY</span>
+        <span class="buzzing-card__price">&#x20B9;1,432.60</span>
+        <span class="buzzing-card__change profit">+0.56%</span>
+      </div>
+    </div>
+
+    <!-- Spacer for tab bar -->
+    <div class="tab-bar-spacer"></div>
+
+    <!-- Bottom Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-bar__item active">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span class="tab-bar__label">Home</span>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5l1.09 3.37h3.54l-2.86 2.08 1.09 3.37L12 11.74l-2.86 2.08 1.09-3.37-2.86-2.08h3.54z"/>
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+        </svg>
+        <span class="tab-bar__label">Watchlist</span>
+      </button>
+      <button class="tab-bar__trade" aria-label="Trade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M7 8h10"/>
+          <path d="M7 12h7"/>
+          <path d="M7 16h4"/>
+        </svg>
+        <span class="tab-bar__label">Orders</span>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 13v-2a9 9 0 00-18 0v2"/>
+          <path d="M3.6 17.4A2 2 0 005 18h1a2 2 0 002-2v-3a2 2 0 00-2-2H5a2 2 0 00-1.4.6"/>
+          <path d="M20.4 17.4A2 2 0 0119 18h-1a2 2 0 01-2-2v-3a2 2 0 012-2h1a2 2 0 011.4.6"/>
+        </svg>
+        <span class="tab-bar__label">Portfolio</span>
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: FUNDS (Positive Balance)                              -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-funds">
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-bar__time">5:13 PM</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/>
+          <path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/>
+          <path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/>
+          <path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/>
+        </svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+          <rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/>
+          <rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/>
+          <rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/>
+        </svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/>
+          <rect x="2" y="2" width="18" height="8" rx="1" fill="white"/>
+          <path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="page-header__title">Available balance</h1>
+      </div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Stocks delivery</span>
+        <span class="balance-row__value">
+          &#x20B9;4,000.00
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Option buying</span>
+        <span class="balance-row__value">
+          &#x20B9;4,000.00
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Stocks intraday, Option selling and Futures</span>
+        <span class="balance-row__value">
+          &#x20B9;4,000.00
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Pledge Banner -->
+    <div class="pledge-banner" data-navigate="pledge-main">
+      <div class="pledge-banner__text">
+        Pledge holdings and get extra &#x20B9;1,20,000 in margin
+      </div>
+      <svg class="pledge-banner__illustration" viewBox="0 0 56 56" fill="none">
+        <g opacity="0.7">
+          <path d="M28 8L46 18V38L28 48L10 38V18L28 8Z" stroke="#C27A4A" stroke-width="0.8" fill="none"/>
+          <path d="M28 8L28 48" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+          <path d="M10 18L46 38" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+          <path d="M46 18L10 38" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+          <path d="M19 13L37 23V43L19 33V13Z" stroke="#C27A4A" stroke-width="0.5" opacity="0.5"/>
+          <path d="M37 13L19 23V43L37 33V13Z" stroke="#C27A4A" stroke-width="0.5" opacity="0.5"/>
+        </g>
+      </svg>
+      <span class="pledge-banner__chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Action Rows -->
+    <div class="action-rows">
+      <div class="action-row">
+        <span class="action-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+            <circle cx="12" cy="15" r="2"/>
+            <path d="M6 15h.01M18 15h.01"/>
+          </svg>
+        </span>
+        <span class="action-row__label">Withdraw money</span>
+        <span class="action-row__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="action-row" data-navigate="transactions">
+        <span class="action-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M7 8h10"/>
+            <path d="M7 12h7"/>
+            <path d="M7 16h4"/>
+          </svg>
+        </span>
+        <span class="action-row__label">Transaction history</span>
+        <span class="action-row__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Spacer -->
+    <div class="content-spacer"></div>
+    <div class="footer-spacer"></div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <button class="btn-primary">Add Money</button>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: FUNDS NEGATIVE                                        -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-funds-negative">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Available balance</h1>
+      </div>
+    </div>
+    <!-- Balance Card (Negative) -->
+    <div class="balance-card">
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Stocks delivery</span>
+        <span class="balance-row__value">
+          <span style="color: var(--text-loss);">-&#x20B9;2,500.00</span>
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </span>
+      </div>
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Option buying</span>
+        <span class="balance-row__value">
+          <span style="color: var(--text-loss);">-&#x20B9;1,200.00</span>
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </span>
+      </div>
+      <div class="balance-row" data-navigate="balance-breakdown">
+        <span class="balance-row__label">For Stocks intraday, Option selling and Futures</span>
+        <span class="balance-row__value">
+          <span style="color: var(--text-loss);">-&#x20B9;3,800.00</span>
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Warning Banner -->
+    <div style="margin: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.06); display: flex; align-items: flex-start; gap: 10px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v4"/>
+        <path d="M12 16h.01"/>
+      </svg>
+      <span style="font-size: var(--size-S); color: var(--text-neutral-secondary); line-height: 1.5;">Your cash balance is negative. Please add funds to avoid liquidation.</span>
+    </div>
+
+    <!-- Pledge Banner -->
+    <div class="pledge-banner" data-navigate="pledge-main">
+      <div class="pledge-banner__text">
+        Pledge holdings and get extra &#x20B9;1,20,000 in margin
+      </div>
+      <svg class="pledge-banner__illustration" viewBox="0 0 56 56" fill="none">
+        <g opacity="0.7">
+          <path d="M28 8L46 18V38L28 48L10 38V18L28 8Z" stroke="#C27A4A" stroke-width="0.8" fill="none"/>
+          <path d="M28 8L28 48" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+          <path d="M10 18L46 38" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+          <path d="M46 18L10 38" stroke="#C27A4A" stroke-width="0.5" stroke-dasharray="2 2"/>
+        </g>
+      </svg>
+      <span class="pledge-banner__chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </span>
+    </div>
+
+    <!-- Action Rows -->
+    <div class="action-rows">
+      <div class="action-row">
+        <span class="action-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M2 10h20"/>
+            <circle cx="12" cy="15" r="2"/>
+            <path d="M6 15h.01M18 15h.01"/>
+          </svg>
+        </span>
+        <span class="action-row__label">Withdraw money</span>
+        <span class="action-row__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </span>
+      </div>
+      <div class="action-row" data-navigate="transactions">
+        <span class="action-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M7 8h10"/>
+            <path d="M7 12h7"/>
+            <path d="M7 16h4"/>
+          </svg>
+        </span>
+        <span class="action-row__label">Transaction history</span>
+        <span class="action-row__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Spacer -->
+    <div class="content-spacer"></div>
+    <div class="footer-spacer"></div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <button class="btn-primary">Add Money</button>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: BALANCE BREAKDOWN                                     -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-balance-breakdown">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Balance breakdown</h1>
+      </div>
+    </div>
+    <!-- Subtitle -->
+    <div style="padding: 0 16px; font-size: 14px; color: var(--text-neutral-secondary); line-height: 1.4;">For Stocks intraday, Option selling and Futures</div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <div class="balance-row" data-navigate="cash-balance">
+        <span class="balance-row__label">Cash balance</span>
+        <span class="balance-row__value">
+          &#x20B9;4,000.00
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </span>
+      </div>
+      <div class="balance-row" style="cursor: default;">
+        <span class="balance-row__label">Margin from pledge</span>
+        <span class="balance-row__value">&#x20B9;0.00</span>
+      </div>
+      <div class="balance-row" style="cursor: default;">
+        <span class="balance-row__label">Collateral</span>
+        <span class="balance-row__value">&#x20B9;0.00</span>
+      </div>
+      <div class="balance-row" data-navigate="offset">
+        <span class="balance-row__label">Offset</span>
+        <span class="balance-row__value">
+          &#x20B9;0.00
+          <span class="balance-row__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Total Row -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 16px;">
+      <span style="font-size: var(--size-M); font-weight: 600; color: var(--text-neutral-primary);">Total</span>
+      <span style="font-size: var(--size-M); font-weight: 700; color: var(--text-neutral-primary);">&#x20B9;4,000.00</span>
+    </div>
+
+    <div class="footer-spacer"></div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: CASH BALANCE                                          -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-cash-balance">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Cash balance</h1>
+      </div>
+    </div>
+    <!-- Line Items -->
+    <div style="padding: 0 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Opening balance</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;5,000.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Money deposited</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-profit);">&#x20B9;2,000.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Money withdrawn</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-loss);">-&#x20B9;1,000.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Brokerage &amp; charges</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-loss);">-&#x20B9;200.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Realized P&amp;L</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-loss);">-&#x20B9;1,800.00</span>
+      </div>
+      <!-- Total -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0 16px;">
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">Cash balance</span>
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">&#x20B9;4,000.00</span>
+      </div>
+    </div>
+
+    <!-- Separator -->
+    <div style="margin: 0 16px; height: 1px; background: var(--border-default-L5);"></div>
+
+    <!-- View Margin Used Link -->
+    <div class="action-row" data-navigate="margin-used">
+      <span class="action-row__label">View total margin used</span>
+      <span class="action-row__chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </span>
+    </div>
+
+    <div class="footer-spacer"></div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: MARGIN USED                                           -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-margin-used">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Total margin used</h1>
+      </div>
+    </div>
+    <!-- Tab Pills -->
+    <div style="display: inline-flex; gap: 8px; padding: 16px;">
+      <button class="tab-pill active" onclick="this.classList.add('active'); this.nextElementSibling.classList.remove('active');">From cash</button>
+      <button class="tab-pill" onclick="this.classList.add('active'); this.previousElementSibling.classList.remove('active');">From pledge</button>
+    </div>
+
+    <!-- Category List -->
+    <div style="padding: 0 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Stocks intraday</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Option selling</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Futures</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+      <!-- Total -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0 16px;">
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">Total margin used</span>
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+    </div>
+
+    <div class="footer-spacer"></div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: OFFSET                                                -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-offset">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Offset</h1>
+      </div>
+    </div>
+    <!-- Info Card -->
+    <div style="margin: 16px; padding: 16px; border-radius: 12px; background: var(--surface-transparent-neutral-L8); border: 1px solid var(--border-default-L5);">
+      <p style="font-size: 14px; color: var(--text-neutral-secondary); line-height: 1.5; margin: 0;">Offsets reduce your overall margin requirement when you hold positions that hedge each other.</p>
+    </div>
+
+    <!-- Offset Balance Section -->
+    <div style="padding: 0 16px; margin-top: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Total margin required</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-default-L5);">
+        <span style="font-size: var(--size-S); color: var(--text-neutral-secondary);">Offset benefit</span>
+        <span style="font-size: var(--size-S); font-weight: 600; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+      <!-- Separator -->
+      <div style="height: 1px; background: var(--border-default-L5); margin: 0;"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0;">
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">Net margin required</span>
+        <span style="font-size: var(--size-S); font-weight: 700; color: var(--text-neutral-primary);">&#x20B9;0.00</span>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div style="padding: 40px 16px; text-align: center; color: var(--text-neutral-tertiary); font-size: var(--size-S);">No offset positions found</div>
+
+    <div class="footer-spacer"></div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: PLEDGE MAIN                                           -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-pledge-main">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Pledge</h1>
+      </div>
+    </div>
+    <!-- Available to pledge -->
+    <div class="pledge-section pledge-section--row">
+      <span class="pledge-section__label">Available to pledge</span>
+      <span class="pledge-badge-green">&#8377;24,000</span>
+    </div>
+
+    <!-- Holdings info -->
+    <div class="pledge-holdings-info">
+      <span>12 eligible holdings</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    </div>
+
+    <!-- CTA -->
+    <div class="pledge-cta-area">
+      <button class="btn-primary" data-navigate="pledge-select">Pledge and get margin</button>
+    </div>
+
+    <!-- Margin received -->
+    <div class="pledge-divider-row" style="cursor:default">
+      <span class="pledge-section__label">Margin received</span>
+      <span class="pledge-section__value">&#8377;0</span>
+    </div>
+
+    <!-- Pledge in progress -->
+    <div class="pledge-divider-row" onclick="router.navigate('unpledge')">
+      <div style="display:flex;align-items:center">
+        <span class="pledge-status-dot"></span>
+        <span style="font-size:14px;color:var(--text-neutral-primary)">Pledge In Progress</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <span style="font-size:14px;color:var(--text-neutral-secondary)">2 stocks</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-neutral-tertiary)"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </div>
+
+    <!-- Pledge history -->
+    <div class="pledge-divider-row" data-navigate="transactions">
+      <span style="font-size:14px;color:var(--text-neutral-primary)">Pledge history</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-neutral-tertiary)"><path d="M9 18l6-6-6-6"/></svg>
+    </div>
+
+    <!-- Spacer -->
+    <div class="content-spacer"></div>
+
+    <!-- Footer link -->
+    <div class="pledge-footer-link">Browse highest margin Stocks/ETFs</div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: PLEDGE SELECT                                         -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-pledge-select">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Pledge holdings</h1>
+      </div>
+    </div>
+    <!-- Total estimated margin bar -->
+    <div class="pledge-estimate-bar">
+      <span class="pledge-section__label">Total estimated margin</span>
+      <span style="font-size:var(--size-S);font-weight:700;color:var(--text-neutral-primary)">&#8377;80,400</span>
+    </div>
+
+    <!-- Controls row -->
+    <div class="pledge-controls-row">
+      <div class="pledge-controls-row__left">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span style="font-size:14px;color:var(--text-neutral-primary)">Select all</span>
+      </div>
+      <div class="pledge-controls-row__right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M6 6v14c0 1 1 2 2 2h8c1 0 2-1 2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span>Estimated margin</span>
+      </div>
+    </div>
+
+    <!-- Stock list -->
+    <div class="stock-list-scroll">
+      <!-- Stock 1 - Reliance (checked) -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Reliance Industries</span>
+          <span class="stock-item__haircut">Haircut: 50%</span>
+          <span class="stock-item__margin">Est. margin &#8377;24,000</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. 120</span>
+        </div>
+      </div>
+
+      <!-- Stock 2 - TCS (checked) -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Tata Consultancy Ser...</span>
+          <span class="stock-item__haircut">Haircut: 50%</span>
+          <span class="stock-item__margin">Est. margin &#8377;18,000</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. 80</span>
+        </div>
+      </div>
+
+      <!-- Stock 3 - Tata Motors (checked) -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Tata Motors</span>
+          <span class="stock-item__haircut">Haircut: 50%</span>
+          <span class="stock-item__margin">Est. margin &#8377;15,200</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. 60</span>
+        </div>
+      </div>
+
+      <!-- Stock 4 - Eternal (checked) -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Eternal</span>
+          <span class="stock-item__haircut">Haircut: 50%</span>
+          <span class="stock-item__margin">Est. margin &#8377;12,000</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. 40</span>
+        </div>
+      </div>
+
+      <!-- Stock 5 - Godrej (unchecked) -->
+      <div class="stock-item">
+        <div class="custom-checkbox" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Godrej Industries</span>
+          <span class="stock-item__haircut">Haircut: 50%</span>
+          <span class="stock-item__margin">Est. margin &#8377;11,200</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. 30</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <button class="btn-primary" data-navigate="pledge-confirm">Pledge 4 holdings</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: PLEDGE CONFIRM                                        -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-pledge-confirm">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Pledge confirmation</h1>
+      </div>
+    </div>
+    <div class="confirm-container">
+      <!-- Animated illustration -->
+      <div class="confirm-anim">
+        <div class="confirm-anim__arc"></div>
+        <svg class="confirm-anim__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="confirm-title">Pledge request in progress</div>
+      <div class="confirm-subtitle">We'll notify you once completed</div>
+      <div class="confirm-subtext">It will be processed in less than 10 mins</div>
+      <div class="confirm-footer">
+        <button class="btn-primary" data-navigate="pledge-main">Okay</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: UNPLEDGE                                              -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-unpledge">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Unpledge holdings</h1>
+      </div>
+    </div>
+    <!-- Info bar -->
+    <div class="pledge-estimate-bar">
+      <span class="pledge-section__label">Pledged margin</span>
+      <span style="font-size:var(--size-S);font-weight:600;color:var(--text-neutral-primary)">&#8377;24,000</span>
+    </div>
+
+    <!-- Stock list -->
+    <div class="stock-list-scroll">
+      <!-- Stock 1 - Reliance -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Reliance Industries</span>
+          <span class="stock-item__haircut">Pledged qty: 10</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">10</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. to unpledge: 10</span>
+        </div>
+      </div>
+
+      <!-- Stock 2 - TCS -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Tata Consultancy Ser...</span>
+          <span class="stock-item__haircut">Pledged qty: 8</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">8</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. to unpledge: 8</span>
+        </div>
+      </div>
+
+      <!-- Stock 3 - Tata Motors -->
+      <div class="stock-item">
+        <div class="custom-checkbox checked" onclick="this.classList.toggle('checked')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stock-item__content">
+          <span class="stock-item__name">Tata Motors</span>
+          <span class="stock-item__haircut">Pledged qty: 5</span>
+        </div>
+        <div class="stock-item__qty">
+          <div class="qty-control">
+            <button class="qty-control__btn">&minus;</button>
+            <span class="qty-control__value">5</span>
+            <button class="qty-control__btn qty-control__btn--plus">+</button>
+          </div>
+          <span class="qty-avl">Avl. to unpledge: 5</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <button class="btn-primary" data-navigate="pledge-main">Unpledge 3 holdings</button>
+    </div>
+    <div class="footer-spacer"></div>
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: TRANSACTIONS                                          -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-transactions">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="page-header__title">Transaction history</h1>
+      </div>
+    </div>
+    <!-- Filter row -->
+    <div class="filter-row">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">Pledge</button>
+      <button class="filter-pill">Unpledge</button>
+      <button class="filter-pill">Deposit</button>
+      <button class="filter-pill">Withdrawal</button>
+    </div>
+
+    <!-- Transaction list -->
+    <div style="padding:0 16px;flex:1;overflow-y:auto">
+      <!-- Txn 1 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Pledge</span>
+          <span class="txn-item__desc">Reliance Industries</span>
+          <span class="txn-item__date">8 Feb 2025, 2:30 PM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--profit">+&#8377;24,000 margin</span>
+          <span class="txn-item__status txn-item__status--completed">Completed</span>
+        </div>
+      </div>
+
+      <!-- Txn 2 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Pledge</span>
+          <span class="txn-item__desc">Tata Motors</span>
+          <span class="txn-item__date">7 Feb 2025, 11:15 AM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--profit">+&#8377;15,200 margin</span>
+          <span class="txn-item__status txn-item__status--progress">In Progress</span>
+        </div>
+      </div>
+
+      <!-- Txn 3 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Deposit</span>
+          <span class="txn-item__desc">Bank transfer (HDFC)</span>
+          <span class="txn-item__date">6 Feb 2025, 9:00 AM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--profit">+&#8377;50,000</span>
+          <span class="txn-item__status txn-item__status--completed">Completed</span>
+        </div>
+      </div>
+
+      <!-- Txn 4 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Withdrawal</span>
+          <span class="txn-item__desc">Bank transfer</span>
+          <span class="txn-item__date">5 Feb 2025, 3:45 PM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--loss">-&#8377;10,000</span>
+          <span class="txn-item__status txn-item__status--completed">Completed</span>
+        </div>
+      </div>
+
+      <!-- Txn 5 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Unpledge</span>
+          <span class="txn-item__desc">Infosys</span>
+          <span class="txn-item__date">4 Feb 2025, 1:20 PM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--loss">-&#8377;18,000 margin</span>
+          <span class="txn-item__status txn-item__status--completed">Completed</span>
+        </div>
+      </div>
+
+      <!-- Txn 6 -->
+      <div class="txn-item">
+        <div class="txn-item__left">
+          <span class="txn-item__type">Pledge</span>
+          <span class="txn-item__desc">TCS</span>
+          <span class="txn-item__date">3 Feb 2025, 10:30 AM</span>
+        </div>
+        <div class="txn-item__right">
+          <span class="txn-item__amount txn-item__amount--profit">+&#8377;18,000 margin</span>
+          <span class="txn-item__status txn-item__status--completed">Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-spacer"></div>
+  </div>
+
+</div><!-- /.device-frame -->
+
+
+<!-- Shared Router -->
+<script src="../../shared/js/router.js"></script>
+
+</body>
+</html>

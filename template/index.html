@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Prototype — Sahi</title>
+
+  <!-- Shared Kit -->
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/shell.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+
+  <!-- FEATURE-SPECIFIC STYLES -->
+  <style>
+    /*
+     * Add your prototype-specific CSS here.
+     * All design tokens (--surface-*, --text-*, --size-*, etc.) are available.
+     * All shared components (status-bar, page-header, tab-bar, etc.) are ready to use.
+     */
+  </style>
+</head>
+<body>
+
+<div class="device-frame">
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: HOME (example starter screen)                        -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-home">
+
+    <!-- Status Bar (copy this into every screen) -->
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/>
+          <path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/>
+          <path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/>
+          <path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/>
+        </svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+          <rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/>
+          <rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/>
+          <rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/>
+        </svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/>
+          <rect x="2" y="2" width="18" height="8" rx="1" fill="white"/>
+          <path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Home Header -->
+    <div class="home-header">
+      <div class="search-bar">
+        <span class="search-bar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </span>
+        <span class="search-bar__text">Search</span>
+      </div>
+    </div>
+
+    <!-- Example content — replace with your screens -->
+    <div style="padding: 20px 16px;">
+      <h2 style="font-size: var(--size-L); font-weight: 700; margin-bottom: 12px;">Welcome</h2>
+      <p style="font-size: var(--size-S); color: var(--text-neutral-secondary); line-height: 1.5; margin-bottom: 20px;">
+        This is a starter template. Replace this content with your prototype screens.
+      </p>
+
+      <!-- Example navigation link -->
+      <div class="action-row" data-navigate="detail" style="margin: 0 -16px;">
+        <span class="action-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M7 8h10"/>
+            <path d="M7 12h7"/>
+            <path d="M7 16h4"/>
+          </svg>
+        </span>
+        <span class="action-row__label">Go to detail screen</span>
+        <span class="action-row__chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Spacer for tab bar -->
+    <div class="tab-bar-spacer"></div>
+
+    <!-- Bottom Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-bar__item active">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span class="tab-bar__label">Home</span>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5l1.09 3.37h3.54l-2.86 2.08 1.09 3.37L12 11.74l-2.86 2.08 1.09-3.37-2.86-2.08h3.54z"/>
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+        </svg>
+        <span class="tab-bar__label">Watchlist</span>
+      </button>
+      <button class="tab-bar__trade" aria-label="Trade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M7 8h10"/>
+          <path d="M7 12h7"/>
+          <path d="M7 16h4"/>
+        </svg>
+        <span class="tab-bar__label">Orders</span>
+      </button>
+      <button class="tab-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 13v-2a9 9 0 00-18 0v2"/>
+          <path d="M3.6 17.4A2 2 0 005 18h1a2 2 0 002-2v-3a2 2 0 00-2-2H5a2 2 0 00-1.4.6"/>
+          <path d="M20.4 17.4A2 2 0 0119 18h-1a2 2 0 01-2-2v-3a2 2 0 012-2h1a2 2 0 011.4.6"/>
+        </svg>
+        <span class="tab-bar__label">Portfolio</span>
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: DETAIL (example sub-screen with back navigation)     -->
+  <!-- ============================================================ -->
+  <div class="screen" id="screen-detail">
+
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 11.5C8.69 11.5 9.25 10.94 9.25 10.25C9.25 9.56 8.69 9 8 9C7.31 9 6.75 9.56 6.75 10.25C6.75 10.94 7.31 11.5 8 11.5Z" fill="white"/><path d="M4.82 8.07L5.88 9.13C6.46 8.56 7.21 8.25 8 8.25C8.79 8.25 9.54 8.56 10.12 9.13L11.18 8.07C10.32 7.21 9.19 6.75 8 6.75C6.81 6.75 5.68 7.21 4.82 8.07Z" fill="white"/><path d="M2.7 5.95L3.76 7.01C4.9 5.87 6.4 5.25 8 5.25C9.6 5.25 11.1 5.87 12.24 7.01L13.3 5.95C11.88 4.53 10 3.75 8 3.75C6 3.75 4.12 4.53 2.7 5.95Z" fill="white"/><path d="M0.58 3.83L1.64 4.89C3.34 3.19 5.6 2.25 8 2.25C10.4 2.25 12.66 3.19 14.36 4.89L15.42 3.83C13.44 1.85 10.8 0.75 8 0.75C5.2 0.75 2.56 1.85 0.58 3.83Z" fill="white"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="9" width="3" height="3" rx="0.5" fill="white"/><rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="white"/><rect x="9" y="3" width="3" height="9" rx="0.5" fill="white"/><rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="white"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2" stroke="white" stroke-opacity="0.35"/><rect x="2" y="2" width="18" height="8" rx="1" fill="white"/><path d="M23 4V8C23.8 7.66 24.5 6.87 24.5 6C24.5 5.13 23.8 4.34 23 4Z" fill="white" fill-opacity="0.4"/></svg>
+      </div>
+    </div>
+
+    <!-- Page Header with back button -->
+    <div class="page-header">
+      <div class="page-header__nav">
+        <button class="page-header__back" onclick="router.back()" aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="page-header__title">Detail</h1>
+      </div>
+    </div>
+
+    <!-- Detail content -->
+    <div style="padding: 16px;">
+      <p style="font-size: var(--size-S); color: var(--text-neutral-secondary); line-height: 1.5;">
+        This is a detail screen. The back button uses <code style="color: var(--button-primary-surface);">router.back()</code> to return.
+      </p>
+    </div>
+
+    <!-- Example: Line items -->
+    <div class="line-item">
+      <span class="line-item__label">Item label</span>
+      <span class="line-item__value">&#x20B9;1,000.00</span>
+    </div>
+    <div class="line-item">
+      <span class="line-item__label">Another item</span>
+      <span class="line-item__value">&#x20B9;500.00</span>
+    </div>
+
+    <div class="footer-spacer"></div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <button class="btn-primary" data-navigate="home">Done</button>
+    </div>
+
+  </div>
+
+
+  <!-- ADD YOUR SCREENS HERE -->
+  <!--
+    Pattern:
+    <div class="screen" id="screen-{name}">
+      Status bar + page header + your content + footer
+    </div>
+
+    Navigation:
+    - Forward: data-navigate="{screen-id}" on any element
+    - Back:    onclick="router.back()" on back button
+  -->
+
+</div><!-- /.device-frame -->
+
+<!-- Router -->
+<script src="../shared/js/router.js"></script>
+
+</body>
+</html>

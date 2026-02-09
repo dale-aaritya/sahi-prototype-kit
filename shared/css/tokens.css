@@ -1,0 +1,47 @@
+/* ── Sahi Design Tokens ── */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Surface colors */
+  --surface-solid-neutral-L1: #1C1B1F;
+  --surface-solid-neutral-L0: #131316;
+  --surface-transparent-neutral-L8: rgba(255, 255, 255, 0.04);
+  --surface-transparent-neutral-L0: rgba(0, 0, 0, 0.80);
+  --surface-transparent-inverse-L1: rgba(255, 255, 255, 0.06);
+  --surface-blur-peach-L2: rgba(217, 147, 95, 0.15);
+  --surface-blur-purple-L2: rgba(147, 95, 217, 0.15);
+
+  /* Text */
+  --text-neutral-primary: #EDEDF0;
+  --text-neutral-secondary: rgba(237, 237, 240, 0.64);
+  --text-neutral-tertiary: rgba(237, 237, 240, 0.40);
+
+  /* Semantic */
+  --text-profit: #22C55E;
+  --text-loss: #EF4444;
+
+  /* Border */
+  --border-default-L5: rgba(255, 255, 255, 0.08);
+
+  /* Button */
+  --button-primary-surface: #C27A4A;
+  --button-secondary-stroke: rgba(194, 122, 74, 0.40);
+  --button-secondary-surface: rgba(194, 122, 74, 0.12);
+  --components-button-primary-text: #EDEDF0;
+  --components-button-secondary-text: #EDEDF0;
+
+  /* Shadow */
+  --shadow-L2: rgba(0, 0, 0, 0.25);
+
+  /* Header overlay */
+  --header-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+
+  /* Typography */
+  --family-body: 'Lato', sans-serif;
+  --size-XL: 22px;
+  --size-L: 18px;
+  --size-M: 16px;
+  --size-S: 14px;
+  --size-XS: 12px;
+  --size-XXS: 10px;
+}
