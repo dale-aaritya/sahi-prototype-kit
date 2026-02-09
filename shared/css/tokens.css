@@ -20,6 +20,19 @@
   --text-profit: #22C55E;
   --text-loss: #EF4444;
 
+  /* Accent */
+  --text-accent-teal: #2DD4BF;
+
+  /* Transparent surfaces — semantic */
+  --surface-transparent-success-L2: rgba(34, 197, 94, 0.15);
+  --surface-transparent-danger-L2: rgba(239, 68, 68, 0.15);
+  --surface-transparent-teal-L2: rgba(45, 212, 191, 0.15);
+
+  /* Border — semantic */
+  --border-success-L3: rgba(34, 197, 94, 0.3);
+  --border-danger-L3: rgba(239, 68, 68, 0.3);
+  --border-teal-L3: rgba(45, 212, 191, 0.3);
+
   /* Border */
   --border-default-L5: rgba(255, 255, 255, 0.08);
 
